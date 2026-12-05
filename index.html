@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080b12"><meta name="description" content="GRADE//PRO — личный журнал оценок">
+<link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>GRADE//PRO</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+<header class="topbar"><div><div class="eyebrow">PERSONAL STUDENT SYSTEM</div><h1>GRADE<span>//</span>PRO</h1></div><button id="installBtn" class="install hidden">УСТАНОВИТЬ <b>↓</b></button></header>
+<nav class="nav">
+<button class="navbtn active" data-page="home">Обзор</button><button class="navbtn" data-page="grades">Журнал</button><button class="navbtn" data-page="subjects">Предметы</button><button class="navbtn" data-page="stats">Статистика</button>
+</nav>
+<main>
+<section id="home" class="page active">
+<div class="hero"><div><div class="eyebrow">ТВОЯ УСПЕВАЕМОСТЬ</div><h2>Держи оценки<br>под контролем.</h2><p>Без аккаунта. Без лишнего. Только твой прогресс.</p></div><div class="orb">G<span>+</span></div></div>
+<div class="stats-grid"><article class="stat"><span>СРЕДНИЙ БАЛЛ</span><strong id="avg">—</strong><small>по всем оценкам</small></article><article class="stat"><span>ОЦЕНОК</span><strong id="count">0</strong><small>записей в журнале</small></article><article class="stat"><span>ПРЕДМЕТОВ</span><strong id="subjectCount">0</strong><small>в твоём списке</small></article></div>
+<div class="section-head"><div><div class="eyebrow">RECENT ACTIVITY</div><h3>Последние оценки</h3></div><button class="text-btn" data-go="grades">В журнал →</button></div><div id="recent" class="list empty">Пока оценок нет. Добавь первую.</div>
+<div class="section-head"><div><div class="eyebrow">QUICK ACTION</div><h3>Быстрый доступ</h3></div></div><button class="wide-action" id="quickAdd"><span class="plus">＋</span><span><b>Добавить оценку</b><small>Урок, контрольная или домашняя работа</small></span><span class="arrow">↗</span></button>
+</section>
+<section id="grades" class="page">
+<div class="page-title"><div class="eyebrow">GRADEBOOK / 01</div><h2>Журнал оценок</h2><p>Каждая оценка — под твоим контролем.</p></div>
+<div class="toolbar"><select id="filterSubject"><option value="">Все предметы</option></select><select id="filterType"><option value="">Все типы</option><option>Урок</option><option>Домашняя работа</option><option>Самостоятельная</option><option>Контрольная</option><option>Тест</option><option>Проект</option><option>Экзамен</option></select></div>
+<div id="gradeList" class="list empty">Здесь появятся твои оценки.</div>
+</section>
+<section id="subjects" class="page">
+<div class="page-title"><div class="eyebrow">SUBJECTS / 02</div><h2>Предметы</h2><p>Собери свою школьную систему.</p></div>
+<form id="subjectForm" class="inline-form"><input id="subjectName" placeholder="Название предмета" maxlength="40" required><button class="primary">＋ Добавить</button></form>
+<div id="subjectList" class="subject-list empty">Добавь первый предмет.</div>
+</section>
+<section id="stats" class="page">
+<div class="page-title"><div class="eyebrow">ANALYTICS / 03</div><h2>Статистика</h2><p>Смотри, как меняется твой результат.</p></div>
+<div class="stat big-stat"><span>ОБЩИЙ СРЕДНИЙ БАЛЛ</span><strong id="statsAvg">—</strong><small id="statsLabel">На основе всех оценок</small></div>
+<div class="panel"><h3>Распределение оценок</h3><div id="distribution" class="bars"></div></div>
+<div class="panel"><h3>Средний балл по предметам</h3><div id="subjectStats" class="list empty">Пока нет данных.</div></div>
+<div class="panel"><h3>Калькулятор цели</h3><p class="muted">Какую оценку нужно получить следующей, чтобы выйти на желаемый средний балл?</p><label>Текущий средний<input id="goalCurrent" type="number" step="0.01" placeholder="Например, 3.8"></label><label>Количество уже полученных оценок<input id="goalCount" type="number" min="1" step="1" placeholder="Например, 8"></label><label>Желаемый средний<input id="goalTarget" type="number" step="0.01" placeholder="Например, 4.2"></label><button id="calcGoal" class="primary full">Рассчитать нужную оценку</button><div id="goalResult" class="goal-result"></div></div>
+</section>
+</main>
+<footer><span>GRADE//PRO</span><span>LOCAL MODE · YOUR DATA STAYS HERE</span></footer>
+</div>
+<button id="fab" aria-label="Добавить оценку">＋</button>
+<div id="gradeModal" class="modal hidden"><div class="modal-card"><div class="modal-head"><div><div class="eyebrow">NEW ENTRY</div><h2>Новая оценка</h2></div><button class="close" data-close>×</button></div>
+<form id="gradeForm"><label>Предмет<select id="gradeSubject" required></select></label><label>Оценка<select id="gradeValue" required><option value="5">5 — Отлично</option><option value="4">4 — Хорошо</option><option value="3">3 — Удовлетворительно</option><option value="2">2 — Неудовлетворительно</option><option value="1">1</option><option value="10">10</option><option value="9">9</option><option value="8">8</option><option value="7">7</option><option value="6">6</option></select></label><label>Тип работы<select id="gradeType"><option>Урок</option><option>Домашняя работа</option><option>Самостоятельная</option><option>Контрольная</option><option>Тест</option><option>Проект</option><option>Экзамен</option></select></label><label>Дата<input id="gradeDate" type="date" required></label><label>Комментарий <span class="muted">(необязательно)</span><input id="gradeNote" maxlength="100" placeholder="Например, дроби"></label><div class="modal-actions"><button type="button" class="secondary" data-close>Отмена</button><button class="primary">Сохранить оценку</button></div></form></div></div>
+<div id="toast" class="toast"></div>
+<script src="app.js"></script>
+</body></html>
